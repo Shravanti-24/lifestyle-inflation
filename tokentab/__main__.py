@@ -15,6 +15,7 @@ ROOT = Path(__file__).parent.parent
 
 def main():
     load_dotenv(ROOT / ".env")
+    os.environ["TOKENTAB_PERSONAL"] = "1"  # both programs below inherit this
     catalog = Catalog()
     connected = [n for n, p in catalog.providers.items() if os.environ.get(p["key_env"])]
     if not connected and not os.environ.get("TOKENTAB_SIMULATE"):
@@ -22,14 +23,12 @@ def main():
 
     # Held open here, so the local PostgreSQL outlives a restart of either program below.
     pool = db.open_pool(max_size=1)
-    environment = os.environ | {"TOKENTAB_PERSONAL": "1"}
     commands = [
         ["uvicorn", "tokentab.api:app", "--host", "127.0.0.1", "--port", "8000"],
         ["streamlit", "run", "streamlit_app.py", "--server.address", "127.0.0.1"],
     ]
     programs = [
-        subprocess.Popen([sys.executable, "-m", *command], cwd=ROOT, env=environment)
-        for command in commands
+        subprocess.Popen([sys.executable, "-m", *command], cwd=ROOT) for command in commands
     ]
     print("Gateway:   http://localhost:8000/v1\nDashboard: http://localhost:8501", flush=True)
     try:

@@ -1,12 +1,14 @@
 """Finds a PostgreSQL to talk to and sets up the tables."""
 
 import os
+import tempfile
 from pathlib import Path
 
 from psycopg_pool import ConnectionPool
 
 SCHEMA = Path(__file__).with_name("schema.sql")
-LOCAL_DATA = Path(__file__).parent.parent / ".pgdata"
+PERSONAL_DATA = Path(__file__).parent.parent / ".pgdata"
+DEMO_DATA = Path(tempfile.gettempdir()) / "tokentab-demo"  # made-up data, fine to lose
 
 
 def open_pool(max_size: int = 10) -> ConnectionPool:
@@ -25,4 +27,5 @@ def _database_url() -> str:
     # Imported here so that a hosted database does not need this package at all.
     import pixeltable_pgserver
 
-    return pixeltable_pgserver.get_server(LOCAL_DATA).get_uri()
+    data = PERSONAL_DATA if os.environ.get("TOKENTAB_PERSONAL") else DEMO_DATA
+    return pixeltable_pgserver.get_server(data).get_uri()

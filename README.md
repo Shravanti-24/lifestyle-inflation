@@ -72,13 +72,14 @@ pip install -r requirements.txt
 streamlit run streamlit_app.py
 ```
 
-PostgreSQL starts by itself in the `.pgdata` folder. To use your own, set `DATABASE_URL`.
+PostgreSQL starts by itself. The demo keeps its data in your temporary folder. To use your own
+database, set `DATABASE_URL`.
 
 ## Run it for yourself
 
 1. Install it as above.
 2. Copy `.env.example` to `.env` and add at least one provider key.
-3. Run `python -m tokentab`.
+3. Run `python -m tokentab`. Your data is kept in the `.pgdata` folder.
 4. Open http://localhost:8501, go to **Tools and limits** and create a key.
 5. In your AI tool, choose "OpenAI compatible" and enter the address `http://localhost:8000/v1`,
    your new key and the model `smart` or `cheap`.
