@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<main>
+  <h1>How inflation hits your list</h1>
+  <p class="lead">Give it a list of the things you use. It finds each one in India's official
+    price data and works out how much more your list costs than a year ago.</p>
+
+  <section id="start" class="card">
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept=".docx,.md,.markdown,.txt">
+      <strong>Choose your list</strong>
+      <span>Word (.docx) or .md. You can also drop the file here.</span>
+    </label>
+    <details>
+      <summary>Type or paste it instead</summary>
+      <textarea id="text" rows="7" aria-label="Your list" autocomplete="off" spellcheck="false"
+        placeholder="Rent 9000&#10;Milk ₹60 per day&#10;Mobile recharge 299&#10;Shampoo"></textarea>
+      <button id="read" type="button">Use this list</button>
+    </details>
+    <p class="note">One thing per line. Monthly amounts help but aren't required.
+      <button id="sample" type="button" class="link">Try a made-up list</button></p>
+    <p id="error" role="alert"></p>
+  </section>
+
+  <p class="private"><strong>Your list stays on this device.</strong> Your browser reads the file
+    itself, and this page is blocked from sending anything out. Nothing is saved, so closing or
+    refreshing the page forgets the list.</p>
+
+  <section id="result" hidden>
+    <div class="top">
+      <label>Prices for
+        <select id="area">
+          <option value="0">All India</option>
+          <option value="1">Cities</option>
+          <option value="2">Villages</option>
+        </select>
+      </label>
+      <button id="clear" type="button">Clear my list</button>
+    </div>
+
+    <div class="card" id="answer" aria-live="polite">
+      <div class="rates">
+        <div><span id="mineLabel">Your list</span><b id="mine"></b></div>
+        <div><span id="officialLabel"></span><b id="official"></b></div>
+      </div>
+      <p id="sentence"></p>
+      <p id="caution" class="note"></p>
+    </div>
+
+    <div id="chart">
+      <h2>What changed your costs most</h2>
+      <p class="note">Extra rupees a month, compared with a year ago</p>
+      <div id="bars"></div>
+    </div>
+
+    <h2>Your list, matched</h2>
+    <p class="note">Change anything that looks wrong. Grey italic amounts are estimates: what an
+      average person in India spends on that item.</p>
+    <table>
+      <thead><tr><th>You wrote</th><th>Official item</th><th>₹ a month</th><th>Price change, 1 year</th>
+        <th>Extra a month</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+
+  <footer>
+    <p id="source"></p>
+  </footer>
+</main>
+<script>/*SCRIPT*/</script>
+</body>
+</html>
