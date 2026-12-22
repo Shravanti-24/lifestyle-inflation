@@ -13,7 +13,7 @@ pip install -r requirements.txt
 streamlit run streamlit_app.py
 ```
 
-[Put your own copy on Streamlit Community Cloud](https://share.streamlit.io/deploy?repository=Shravanti-24/seat-sure-mvp&branch=main&mainModule=streamlit_app.py)
+[Put your own copy on Streamlit Community Cloud](https://share.streamlit.io/deploy?repository=Shravanti-24/personal-lifestyle-inflation-tracker&branch=main&mainModule=streamlit_app.py)
 (free, and it needs no settings or keys).
 
 ## What a list can look like
@@ -72,6 +72,8 @@ The newest month is provisional. Rent moves slowly in the index, so a recent ren
 own won't show.
 
 ## Code
+
+[PROJECT.md](PROJECT.md) has the design, decisions, data and next steps.
 
 | | |
 |---|---|

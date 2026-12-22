@@ -38,11 +38,15 @@ def serve(rows_for, newest):
     return answer
 
 
+def next_year(saved):
+    return {"year": saved["year"] + 1, "month": "January"}
+
+
 def rows_from(saved):
     """The saved prices in the shape the ministry sends them."""
 
     def rows_for(year):
-        when = "now" if year == 2026 else "then"
+        when = "now" if year == saved["year"] + 1 else "then"
         return [
             {
                 "code": None if code == "all" else code,
@@ -60,16 +64,15 @@ def rows_from(saved):
 
 def test_saved_prices_reproduce_the_official_rate(saved):
     prices.check(saved)
-    total = saved["prices"]["all"]
-    assert round((total["now"][0] / total["then"][0] - 1) * 100, 2) == 6.17
 
 
 def test_nothing_is_downloaded_when_the_saved_copy_is_newest(monkeypatch, saved):
     calls = []
+    newest = {"year": saved["year"], "month": prices.MONTHS[saved["month"] - 1]}
 
     def answer(request):
         calls.append(request)
-        return httpx.Response(200, json={"data": [{"year": 2026, "month": "November"}]})
+        return httpx.Response(200, json={"data": [newest]})
 
     ministry(monkeypatch, answer)
     assert prices.latest_prices() == saved
@@ -77,9 +80,9 @@ def test_nothing_is_downloaded_when_the_saved_copy_is_newest(monkeypatch, saved)
 
 
 def test_a_newer_month_is_downloaded(monkeypatch, saved):
-    ministry(monkeypatch, serve(rows_from(saved), {"year": 2026, "month": "December"}))
+    ministry(monkeypatch, serve(rows_from(saved), next_year(saved)))
     result = prices.latest_prices()
-    assert (result["year"], result["month"]) == (2026, 12)
+    assert (result["year"], result["month"]) == (saved["year"] + 1, 1)
     assert result["prices"] == saved["prices"]
 
 
@@ -90,7 +93,7 @@ def test_the_saved_copy_is_used_when_the_ministry_fails(monkeypatch, saved, prob
         if problem == "items missing":
             return [row for row in rows if row["item"] != "Rice"]
         for row in rows:
-            if row["code"] is None and year == 2026:
+            if row["code"] is None and year == saved["year"] + 1:
                 row["index"] = "150"
         return rows
 
@@ -99,7 +102,7 @@ def test_the_saved_copy_is_used_when_the_ministry_fails(monkeypatch, saved, prob
             raise httpx.ConnectError("no route")
         if problem == "not json":
             return httpx.Response(200, text="<html>Maintenance</html>")
-        return serve(rows_for, {"year": 2026, "month": "December"})(request)
+        return serve(rows_for, next_year(saved))(request)
 
     ministry(monkeypatch, answer)
     assert prices.latest_prices() == saved
