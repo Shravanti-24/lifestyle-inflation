@@ -1,0 +1,9 @@
+altair>=6.4,<7
+fastapi>=0.168,<1
+httpx>=0.29,<1
+pandas>=3.1,<4
+pixeltable-pgserver>=0.7.2,<0.8
+psycopg[binary,pool]>=3.3,<4
+python-dotenv>=1.2,<2
+streamlit>=1.69,<2
+uvicorn>=0.58,<1
