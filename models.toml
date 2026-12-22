@@ -1,0 +1,42 @@
+# Which AI providers exist, what they cost, and which model steps in when another fails.
+# Prices are US dollars per million tokens, checked on 22 December 2026. Providers change
+# them often, so compare with their pricing pages before you rely on the totals.
+
+[providers.openai]
+base_url = "https://api.openai.com/v1"
+key_env = "OPENAI_API_KEY"
+max_tokens_field = "max_completion_tokens"  # newer OpenAI models reject max_tokens
+
+[providers.anthropic]
+base_url = "https://api.anthropic.com/v1"
+key_env = "ANTHROPIC_API_KEY"
+
+[providers.gemini]
+base_url = "https://generativelanguage.googleapis.com/v1beta/openai"
+key_env = "GEMINI_API_KEY"
+
+[providers.groq]
+base_url = "https://api.groq.com/openai/v1"
+key_env = "GROQ_API_KEY"
+
+[providers.ollama]  # models on your own computer; set OLLAMA_API_KEY to any text to turn it on
+base_url = "http://localhost:11434/v1"
+key_env = "OLLAMA_API_KEY"
+
+# `drop` lists settings the model rejects. They are removed instead of failing the request.
+[models]
+"openai/gpt-6.2-sol" = { input = 2.00, output = 10.00, drop = ["temperature", "top_p"] }
+"openai/gpt-6-luna" = { input = 0.10, output = 0.50, drop = ["temperature", "top_p"] }
+"anthropic/claude-opus-5-6" = { input = 4.00, output = 20.00, drop = ["temperature", "top_p"] }
+"anthropic/claude-haiku-5-5" = { input = 0.10, output = 0.50, drop = ["temperature", "top_p"] }
+"gemini/gemini-3.8-flash" = { input = 1.50, output = 7.50 }  # price from 1 January 2027; half that before
+"gemini/gemini-3.1-flash-lite" = { input = 0.25, output = 1.50 }
+"groq/openai/gpt-oss-120b" = { input = 0.33, output = 0.71 }
+"groq/openai/gpt-oss-20b" = { input = 0.17, output = 0.36 }
+"ollama/llama3.2" = { input = 0, output = 0 }
+
+# A route is a name tools can ask for. Its models are tried from left to right.
+[routes]
+smart = ["anthropic/claude-opus-5-6", "openai/gpt-6.2-sol", "gemini/gemini-3.8-flash", "groq/openai/gpt-oss-120b"]
+cheap = ["openai/gpt-6-luna", "anthropic/claude-haiku-5-5", "gemini/gemini-3.1-flash-lite", "groq/openai/gpt-oss-20b"]
+local = ["ollama/llama3.2"]
